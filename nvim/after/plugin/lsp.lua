@@ -82,22 +82,22 @@ null_ls.setup({
         null_opts.on_attach(client, bufnr)
         if client.supports_method("textDocument/formatting") then
             vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
-            vim.api.nvim_create_autocmd("BufWritePre", {
-                group = augroup,
-                buffer = bufnr,
-                callback = function()
-                    -- on 0.8, you should use vim.lsp.buf.format({ bufnr = bufnr }) instead
-                    -- on later neovim version, you should use vim.lsp.buf.format({ async = false }) instead
-                    -- vim.lsp.buf.formatting_sync()
-                    vim.lsp.buf.format({
-                        async = false,
-                        -- filter = function(client)
-                        --     return client.name == "null-ls"
-                        -- end
-                    })
-                    -- vim.lsp.buf.format({ bufnr = bufnr })
-                end,
-            })
+            -- vim.api.nvim_create_autocmd("BufWritePre", {
+            --     group = augroup,
+            --     buffer = bufnr,
+            --     callback = function()
+            --         -- on 0.8, you should use vim.lsp.buf.format({ bufnr = bufnr }) instead
+            --         -- on later neovim version, you should use vim.lsp.buf.format({ async = false }) instead
+            --         -- vim.lsp.buf.formatting_sync()
+            --         vim.lsp.buf.format({
+            --             async = false,
+            --             -- filter = function(client)
+            --             --     return client.name == "null-ls"
+            --             -- end
+            --         })
+            --         -- vim.lsp.buf.format({ bufnr = bufnr })
+            --     end,
+            -- })
         end
     end,
     sources = {
@@ -114,12 +114,12 @@ null_ls.setup({
         -- extra_args = { "--config", "~/.dotfiles/nvim/tsql_setup.cfg" },
         -- }),
         -- null_ls.builtins.formatting.stylua,
-        -- null_ls.builtins.diagnostics.eslint,
+        --null_ls.builtins.diagnostics.eslint,
         --         null_ls.builtins.completion.spell,
         -- require("none-ls.diagnostics.eslint_d"),
         --         require("none-ls.diagnostics.cpplint"),
         --         require("none-ls.formatting.jq"),
-        require("none-ls.code_actions.eslint"),
+        --require("none-ls.code_actions.eslint"),
     },
     ensure_installed = { "sqlfluff" },
     methods = {
@@ -303,6 +303,11 @@ local lsp = vim.lsp
 --     })
 -- end
 
+-- require("lspconfig").bqls.setup {
+--     settings = {
+--         project_id = "prj-p-big-query-f190",
+--     }
+-- }
 
 -- Diagnostics
 vim.diagnostic.config({

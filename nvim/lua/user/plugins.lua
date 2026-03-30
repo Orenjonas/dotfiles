@@ -62,6 +62,7 @@ require("lazy").setup({
             -- { "SirVer/ultisnips" }
         }
     },
+    -- { "kitagry/bqls.nvim",            dependencies = { "kitagry/bqls" } },
     -- "mfussenegger/nvim-lint",
     {
         "jay-babu/mason-null-ls.nvim",
@@ -149,14 +150,15 @@ require("lazy").setup({
         main = "ibl",
         opts = {}
     },
-    "tommcdo/vim-exchange",
+    "tommcdo/vim-exchange", -- cx to mark, cx again to define target. The two are swapped. X for visual mode
     "wellle/targets.vim",
     { 'stevearc/conform.nvim',  opts = {}, },
     { "zbirenbaum/copilot.lua", lazy = true },
-    { 'Vonr/align.nvim',        branch = "v2", lazy = true, },
-    "jidn/vim-dbml",
+    { "echasnovski/mini.align" },
+    -- { "echasnovski/mini.nvim" },
+    -- "jidn/vim-dbml",
     { 'kevinhwang91/nvim-ufo',  dependencies = { 'kevinhwang91/promise-async' } },
-    "PeterRincker/vim-argumentative",
+    "PeterRincker/vim-argumentative", -- Shifting arguments with <, and >, Moving between argument boundaries with [, and ], New text objects a, and i,
     {
         'kristijanhusak/vim-dadbod-ui',
         dependencies = {
@@ -177,4 +179,26 @@ require("lazy").setup({
 
     { 'bkad/CamelCaseMotion' },
     { 'thugcee/nvim-map-to-lua' },
+    {
+        "geg2102/nvim-python-repl",
+        ft = { "python", "lua", "scala" },
+        config = function()
+            require("nvim-python-repl").setup({
+                execute_on_send = true,
+                vsplit = true,
+            })
+        end
+    },
+    -- {
+    --     "olimorris/codecompanion.nvim",
+    --     opts = {},
+    --     dependencies = {
+    --         "nvim-lua/plenary.nvim",
+    --         "ravitemer/mcphub.nvim"
+    --     },
+    -- },
+    -- {
+    --     "MeanderingProgrammer/render-markdown.nvim",
+    --     ft = { "markdown", "codecompanion" }
+    -- },
 })

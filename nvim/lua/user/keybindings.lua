@@ -135,3 +135,20 @@ vim.keymap.set("x", "<leader>rs", '"sy:let @/=@s<CR>cgn')
 -- Python multiline string as text object
 vim.keymap.set("x", "im", '<esc>w?"""<cr>elvNh')
 vim.keymap.set("o", "im", '<esc>w?"""<cr>elvNh')
+
+
+-- nvim-python-repl
+vim.keymap.set("n", "<C-s>", function() require('nvim-python-repl').send_statement_definition() end,
+    { desc = "Send semantic unit to REPL" })
+vim.keymap.set("v", "<C-s>", function() require('nvim-python-repl').send_visual_to_repl() end,
+    { desc = "Send visual selection to REPL" })
+vim.keymap.set("n", "<leader>sbtr", function() require('nvim-python-repl').send_buffer_to_repl() end,
+    { desc = "Send entire buffer to REPL" })
+vim.keymap.set("n", "<leader>ptar", function() require('nvim-python-repl').toggle_execute() end,
+    { desc = "Automatically execute command in REPL after sent" })
+vim.keymap.set("n", "<leader>crepl", function() require('nvim-python-repl').toggle_vertical() end,
+    { desc = "Create REPL in vertical or horizontal split" })
+vim.keymap.set("n", "<leader>orepl", function() require('nvim-python-repl').open_repl() end,
+    { desc = "Opens the REPL in a window split" })
+vim.keymap.set({ 'n', 'v', 'i', 't' }, '<leader>trepl', function() require('nvim-python-repl').toggle_repl_win() end,
+    { desc = "Opens the REPL in a window split" })
